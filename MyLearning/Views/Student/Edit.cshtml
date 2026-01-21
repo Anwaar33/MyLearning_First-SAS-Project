@@ -1,0 +1,84 @@
+﻿@model MyLearning.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<style>
+    .container {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f9f9f9;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 0 4px;
+    }
+
+    .btn-save {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <h2>Edit Student</h2>
+
+    <form method="post" id="editForm">
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="Name" value="@Model.Name" required />
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="Age" value="@Model.Age" required />
+        </div>
+
+        <div class="form-group">
+            <label>Class</label>
+            <input type="text" name="Class" value="@Model.Class" required />
+        </div>
+
+        <button type="submit" class="btn btn-save">Update</button>
+        <a class="btn btn-cancel" href="/Student/Index">Cancel</a>
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $("#editForm").submit(function () {
+        alert("Student updated successfully!");
+    });
+</script>
